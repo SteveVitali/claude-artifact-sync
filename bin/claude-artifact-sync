@@ -707,7 +707,11 @@ def host_manifest():
 
 
 def unique(paths):
-    return list({os.path.realpath(p): p for p in paths}.values())
+    """One path per real file, the first one given: profiles often share theirs through symlinks"""
+    seen = {}
+    for p in paths:
+        seen.setdefault(os.path.realpath(p), p)
+    return list(seen.values())
 
 
 def cmd_setup(o):
@@ -761,6 +765,9 @@ def cmd_setup(o):
         print(f'{say} skill       {d / NAME / "SKILL.md"}')
     for h in hosts:
         print(f'{say} Chrome link {h}')
+    if o.dry_run:
+        print(f'\nAccounts: {", ".join(chosen.values())}. Nothing was changed.')
+        return 0
     print(f'\nAccounts: {", ".join(chosen.values())}. Artifacts you publish from now on are recorded.\n'
           f'In another account, type /{NAME} to copy them. To include older ones: /{NAME} all\n'
           'Sessions that are already open may need a restart.')
