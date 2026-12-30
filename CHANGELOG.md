@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
 [Semantic Versioning](https://semver.org/).
 
+## [0.1.1] - 2026-12-29
+
+### Added
+- The command accepts the Chrome Web Store build of the extension. If you ran
+  `setup` with 0.1.0, run it again before you switch to that build.
+
 ## [0.1.0] - 2026-12-29
 
 ### Added
@@ -12,4 +18,5 @@ All notable changes to this project are documented here. The format follows
 - A Chrome extension that opens the copy belonging to the signed-in account.
 - `setup`, `accounts`, `status`, `pending`, `link`, `resolve`, `track`, `forget`, `doctor` and `uninstall`.
 
+[0.1.1]: https://github.com/SteveVitali/claude-artifact-sync/releases/tag/v0.1.1
 [0.1.0]: https://github.com/SteveVitali/claude-artifact-sync/releases/tag/v0.1.0

@@ -18,10 +18,10 @@ import subprocess
 import sys
 import uuid
 
-VERSION = '0.1.0'
+VERSION = '0.1.1'
 NAME = 'claude-artifact-sync'
 HOST = 'io.github.stevevitali.claude_artifact_sync'
-EXTENSION_IDS = ['picmncdjloaeiipgnfpempikabklhipj']  # the unpacked build; add the Web Store ID once it is assigned
+EXTENSION_IDS = ['picmncdjloaeiipgnfpempikabklhipj', 'icicpjhkfnpeaeelkjnbgkpgknccppec']  # the unpacked build, the Chrome Web Store
 TOOLS = ('publish_files', 'publish_version', 'edit_version', 'delete_artifact',
          'list_artifacts', 'list_files', 'read_file')
 MATCHER = '^mcp__claude-artifacts__(' + '|'.join(TOOLS) + ')$'

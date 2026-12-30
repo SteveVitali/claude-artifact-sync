@@ -46,7 +46,7 @@ You need two or more accounts signed in to Claude Code, each in its own config d
 
 ### The Chrome extension
 
-It is not in the Chrome Web Store yet. To install it from here:
+It is waiting for review in the Chrome Web Store. Until then, install it from here:
 
 1. Download [claude-artifact-sync-extension.zip](https://github.com/SteveVitali/claude-artifact-sync/releases/latest/download/claude-artifact-sync-extension.zip) and unzip it somewhere it can stay. Chrome loads it from that folder each time it starts.
 2. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder.

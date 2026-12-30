@@ -36,5 +36,5 @@ Semver. `VERSION` in `bin/claude-artifact-sync` is the source of truth. `version
 ## Chrome Web Store
 
 1. Upload `dist/chrome-web-store-X.Y.Z.zip` in the [developer dashboard](https://chrome.google.com/webstore/devconsole) and fill in the listing from [docs/STORE.md](docs/STORE.md).
-2. **First upload only:** the store gives the extension its own ID, shown in the dashboard. Add it to `EXTENSION_IDS` in the command and release the command before the listing goes live, because the command refuses extensions it does not know. Keep the ID of the unpacked build there too. People who ran `setup` with an older version must run it again; `doctor` tells them.
+2. The store build and the unpacked build have different IDs. Both are in `EXTENSION_IDS`, because the command refuses extensions it does not know. If that list ever changes, people must run `setup` again; `doctor` tells them.
 3. Once the listing is live, put its link first under "The Chrome extension" in `README.md`.

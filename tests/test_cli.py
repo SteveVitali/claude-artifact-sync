@@ -406,7 +406,7 @@ class Setup(Case):
         self.assertIn('ok', self.run_cli('doctor'))
         m = json.loads(next((browser / 'NativeMessagingHosts').iterdir()).read_text())
         self.assertTrue(os.access(m['path'], os.X_OK))
-        self.assertTrue(m['allowed_origins'][0].startswith('chrome-extension://'))
+        self.assertEqual(m['allowed_origins'], ['chrome-extension://picmncdjloaeiipgnfpempikabklhipj/', 'chrome-extension://icicpjhkfnpeaeelkjnbgkpgknccppec/'])
         # the hook command as written must work from a shell
         cmd = got['hooks']['SessionStart'][0]['hooks'][0]['command']
         self.assertEqual(subprocess.run(['/bin/sh', '-c', cmd], input='{}', text=True, env=self.env, capture_output=True).returncode, 0)
