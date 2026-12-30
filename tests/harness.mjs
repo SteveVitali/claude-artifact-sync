@@ -54,7 +54,12 @@ export async function start({ accounts, artifacts, page }) {
   b.theme = (s, value) => send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value }] }, s);
   b.shot = async s => Buffer.from((await send('Page.captureScreenshot', { format: 'png' }, s)).data, 'base64');
   b.load = () => send('Extensions.loadUnpacked', { path: ext });
-  b.stop = async () => { const gone = new Promise(r => br.once('exit', r)); br.kill(); await gone; fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 }); };
+  b.stop = async () => {
+    // ask Chrome to close, so that its helper processes are done with the profile before it is deleted
+    const gone = new Promise(r => br.once('exit', r)); send('Browser.close').catch(() => {});
+    const late = setTimeout(() => br.kill('SIGKILL'), 5000); await gone; clearTimeout(late);
+    try { fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 8, retryDelay: 200 }); } catch (e) { console.log(`note: could not remove ${tmp}: ${e.code}`); }
+  };
   return b;
 }
 
