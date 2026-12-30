@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ruff and shellcheck
+        run: |
+          pipx install ruff
+          ruff check . && ruff check bin/claude-artifact-sync
+          shellcheck install.sh docs/demo-env.sh
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+        python: ["3.9", "3.13"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover tests
+
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: CHROME=$(command -v google-chrome) node tests/extension.mjs
+      - run: scripts/package-extension.py
+
+  install-script:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install from the clone into a temp prefix
+        run: |
+          CLAUDE_ARTIFACT_SYNC_PREFIX="$RUNNER_TEMP/bin" ./install.sh
+          "$RUNNER_TEMP/bin/claude-artifact-sync" --version

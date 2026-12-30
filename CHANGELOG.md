@@ -1,0 +1,15 @@
+# Changelog
+
+All notable changes to this project are documented here. The format follows
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses
+[Semantic Versioning](https://semver.org/).
+
+## [0.1.0] - Unreleased
+
+### Added
+- A Claude Code hook that saves what each of your accounts publishes.
+- The `/claude-artifact-sync` skill, which makes and updates the copies in the account you run it in.
+- A Chrome extension that opens the copy belonging to the signed-in account.
+- `setup`, `accounts`, `status`, `pending`, `link`, `resolve`, `track`, `forget`, `doctor` and `uninstall`.
+
+[0.1.0]: https://github.com/SteveVitali/claude-artifact-sync/releases/tag/v0.1.0

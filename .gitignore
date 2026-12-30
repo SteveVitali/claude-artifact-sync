@@ -1,0 +1,6 @@
+.DS_Store
+.idea/
+.scratch/
+__pycache__/
+.ruff_cache/
+dist/

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>claude-artifact-sync</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141a1a);--ink:light-dark(#10201f,#e8f0ef);--soft:light-dark(#536665,#9fb3b1);--line:light-dark(#d3dedd,#33403f);--go:light-dark(#0b6b62,#5fd0c3);--on-go:light-dark(#fff,#06201d)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:56px 20px 72px}
+h1{font-size:34px;line-height:1.1;margin:0 0 12px}
+h2{font-size:19px;margin:32px 0 6px}
+p,ul{margin:0 0 12px}ul{padding-left:20px}
+button{font:inherit;font-weight:600;min-height:44px;padding:0 20px;border-radius:8px;border:1px solid var(--go);background:var(--go);color:var(--on-go);cursor:pointer}
+button.off{background:none;color:var(--ink);border-color:var(--line)}
+button:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+.state{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:24px 0}
+pre{overflow-x:auto;border:1px solid var(--line);border-radius:8px;padding:12px;font-size:14px}
+small{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Open your own copy</h1>
+<p>An artifact link only opens in the account that owns it. When you open a link from another of your accounts, this extension takes you to the copy that belongs to the account you are signed in to.</p>
+<div class="state"><button id="toggle" hidden></button><span id="state" role="status"></span></div>
+<h2>What it reads, once turned on</h2>
+<ul>
+<li>The address of artifact pages on claude.ai.</li>
+<li>The ID of the organization you are signed in to, from the claude.ai cookie <code>lastActiveOrg</code>.</li>
+</ul>
+<p>It passes both to the claude-artifact-sync command on this computer, which answers with the link to open. It never reads what is on the page, stores no history, and sends nothing over the network.</p>
+<h2>The command on this computer</h2>
+<p id="host">Checking…</p>
+<div id="install" hidden>
+<pre>brew install SteveVitali/tap/claude-artifact-sync
+claude-artifact-sync setup &lt;account&gt; &lt;account&gt;</pre>
+</div>
+<p><small>Free and open source, by Steve Vitali. Not made or endorsed by Anthropic. <a href="https://github.com/SteveVitali/claude-artifact-sync">Source and help</a> · <a href="https://github.com/SteveVitali/claude-artifact-sync/blob/main/docs/PRIVACY.md">Privacy</a></small></p>
+</main>
+<script src="settings.js"></script>
+</body>
+</html>

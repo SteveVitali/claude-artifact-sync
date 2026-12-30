@@ -1,0 +1,11 @@
+# gitleaks config: the default rules plus one triaged false positive.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "the extension's public key: it fixes the ID of the unpacked build and is meant to be public"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^extension/manifest\.json$''']
+regexTarget = "line"
+regexes = ['''"key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8A''']
