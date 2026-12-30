@@ -18,7 +18,7 @@ import subprocess
 import sys
 import uuid
 
-VERSION = '0.1.1'
+VERSION = '0.1.2'
 NAME = 'claude-artifact-sync'
 HOST = 'io.github.stevevitali.claude_artifact_sync'
 EXTENSION_IDS = ['picmncdjloaeiipgnfpempikabklhipj', 'icicpjhkfnpeaeelkjnbgkpgknccppec']  # the unpacked build, the Chrome Web Store
@@ -297,9 +297,11 @@ def base_content(lib, org, inp):
     return content(a, org)
 
 
-def after_publish(lib, org, tool, inp):
+def after_publish(lib, org, tool, inp, res):
     """The full set of files after a publish or an edit, or None if it cannot be known from here"""
     old = base_content(lib, org, inp) if inp.get('slug') else {}
+    if old is None and tool != 'edit_version' and 'own_file_count' in res:
+        old = {}  # the caller compares that count, so a file that was not in this publish does not go unnoticed
     if tool == 'publish_files':
         new = given_files(inp)
         if new is None or (inp.get('mode') != 'replace' and old is None):
@@ -310,7 +312,7 @@ def after_publish(lib, org, tool, inp):
         return files
     if tool == 'publish_version':
         page = {'index.html': str(inp.get('content', '')).encode()}
-        return dict(old or {}, **page)  # own_file_count tells below whether files are missing
+        return None if old is None else dict(old, **page)
     if old is None or inp.get('title'):
         return None  # a rename also rewrites the page's <title> on the server
     path = inp.get('path') or 'index.html'
@@ -356,7 +358,7 @@ def on_publish(lib, org, tool, inp, res):
         mine = prepared(inp, org)
         if mine:
             return copied(lib, org, inp, res, *mine)
-    files = after_publish(lib, org, tool, inp)
+    files = after_publish(lib, org, tool, inp, res)
     if files is not None and res.get('own_file_count', len(files)) != len(files):
         files = None
     changed(lib, org, res, res.get('title') or inp.get('title') or '', files)
