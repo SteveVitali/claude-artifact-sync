@@ -18,7 +18,7 @@ import subprocess
 import sys
 import uuid
 
-VERSION = '0.1.1'
+VERSION = '0.1.2'
 NAME = 'claude-artifact-sync'
 HOST = 'io.github.stevevitali.claude_artifact_sync'
 EXTENSION_IDS = ['picmncdjloaeiipgnfpempikabklhipj', 'icicpjhkfnpeaeelkjnbgkpgknccppec']  # the unpacked build, the Chrome Web Store
