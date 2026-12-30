@@ -16,7 +16,7 @@ jobs:
         run: |
           pipx install ruff
           ruff check . && ruff check bin/claude-artifact-sync
-          shellcheck install.sh docs/demo-env.sh
+          shellcheck install.sh
 
   test:
     strategy:

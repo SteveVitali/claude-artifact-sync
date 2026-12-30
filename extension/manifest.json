@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "claude-artifact-sync",
   "version": "0.1.0",
-  "description": "Opens your own copy of an artifact when a link belongs to another of your accounts. Needs the free claude-artifact-sync command. Unofficial.",
+  "description": "Opens your own copy when an artifact link belongs to another of your Claude accounts. Needs the free claude-artifact-sync command.",
   "homepage_url": "https://github.com/SteveVitali/claude-artifact-sync",
   "minimum_chrome_version": "120",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA9d7wlgYkXrIIzs77ocnGcff8OhhPBGiZ8yIAiMRAja/qH0osxA7Zy8Gp344vcM4LOutg3hUHFv7mxU6vKbiFFK6V+sX2KQUyuifwGN6ocnSXK7DgxtYnexBkabdVS1GYH/zw9qB+LpfCxGDPd5cPL0NfzxbSQZrVJ5jQtSliZNSARGNYUw1bgnl7ByoeXyEQXKr2HeirXfz6wBfYmVJX9WoJ5PSSdNF7a5Zqen0rO2I/LUL7LYTBw55h65YVMm0BPwgyTAc8JRrq6Fi1SWOtIYTlXd4+4Vpl3KM/me9nGTG6KSAgstqUxnXVTvmm2dS3AbvVzwPGMGmwisOlwtrwnwIDAQAB",

@@ -10,7 +10,9 @@ brew install SteveVitali/tap/claude-artifact-sync
 claude-artifact-sync setup default acme   # the accounts that should share artifacts
 ```
 
-![claude-artifact-sync demo: choose two accounts, see which artifacts are missing where, and look up a link](docs/demo.gif)
+![Demo. A page made in the account "acme" says Page not found in "default". After typing /claude-artifact-sync there, the same tab opens default's own copy.](docs/media/demo.gif)
+
+<sub>The browser pages come from the real extension and command, run against a stand-in for claude.ai with made-up accounts. The Claude Code window is an illustration.</sub>
 
 ## Why
 
@@ -42,7 +44,21 @@ curl -fsSL https://raw.githubusercontent.com/SteveVitali/claude-artifact-sync/ma
 
 You need two or more accounts signed in to Claude Code, each in its own config directory. [claude-as](https://github.com/SteveVitali/claude-as) sets that up, or do it by hand with [`CLAUDE_CONFIG_DIR`](https://code.claude.com/docs/en/authentication).
 
-**Chrome extension:** download this repository, open `chrome://extensions`, turn on Developer mode, choose **Load unpacked** and pick the `extension` folder. Then press **Agree and turn on**. Install it in each Chrome profile where you open artifacts.
+### The Chrome extension
+
+It is not in the Chrome Web Store yet. To install it from here:
+
+1. Download [claude-artifact-sync-extension.zip](https://github.com/SteveVitali/claude-artifact-sync/releases/latest/download/claude-artifact-sync-extension.zip) and unzip it somewhere it can stay. Chrome loads it from that folder each time it starts.
+2. Open `chrome://extensions`, turn on **Developer mode**, choose **Load unpacked** and pick the folder.
+3. On the page that opens, press **Agree and turn on**.
+
+Do this in each Chrome profile where you open artifacts. The command works without the extension, but links then open only in the account they came from.
+
+<img src="docs/media/settings.png" width="560" alt="The extension's settings page. It is off, lists the two things it reads once turned on, and shows that it found the command.">
+
+### Upgrading
+
+After an upgrade, run `claude-artifact-sync doctor`. It says if `setup` has to be run again.
 
 ## Quick start
 
@@ -55,6 +71,22 @@ Publish an artifact as usual. Then, in a session of the other account:
 
 ```
 > /claude-artifact-sync
+```
+
+To see where everything is:
+
+```
+$ claude-artifact-sync status
+ARTIFACT          default       acme
+Q3 capacity plan  current       current
+Launch checklist  -             current
+API error guide   current       -
+
+$ claude-artifact-sync pending          # what this account still has to copy
+to copy  Launch checklist  (new)
+
+$ claude-artifact-sync link https://claude.ai/artifact/8Hk2mPq4RsTuVwXy acme
+https://claude.ai/artifact/9Tr4eWq2AsDfGhJk
 ```
 
 To include artifacts from before you installed it, type `/claude-artifact-sync all` once in each account, then `/claude-artifact-sync` in the others.
@@ -124,7 +156,7 @@ Not supported.
 ruff check . && ruff check bin/claude-artifact-sync
 python3 -m unittest discover tests    # the command, in a throwaway HOME with a pretend claude.ai
 node tests/extension.mjs              # the extension and the command together, in a headless Chrome
-vhs docs/demo.tape                    # re-render the demo GIF
+node docs/media.mjs                   # re-render the demo and the store images (needs ffmpeg)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [RELEASING.md](RELEASING.md).

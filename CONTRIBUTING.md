@@ -25,7 +25,7 @@ These were last checked against Claude Code 2.1.358 on December 29, 2026. Re-che
 ## Before opening a PR
 
 ```bash
-ruff check . && ruff check bin/claude-artifact-sync && shellcheck install.sh docs/demo-env.sh
+ruff check . && ruff check bin/claude-artifact-sync && shellcheck install.sh
 python3 -m unittest discover tests
 node tests/extension.mjs
 ```
