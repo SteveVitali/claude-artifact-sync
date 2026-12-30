@@ -297,6 +297,16 @@ class Reading(Case):
         self.hook('default', 'list_artifacts', {}, {'artifacts': [{'slug': s, 'rel': 'mine', 'version': '5-ab', 'link_fails_for': 'everyone but the user'}]})
         self.assertEqual((self.pending('default')['read'], self.pending('acme')['copy']), ([], []))
 
+    def test_first_edit_of_an_older_artifact(self):
+        one, two = (self.publish('default', f, tell=False) for f in ({'index.html': 'old'}, {'index.html': 'old', 'a.js': '1'}))
+        self.listed('default')
+        self.run_cli('track', '--all')
+        for s in (one, two):
+            self.publish('default', {'index.html': 'new'}, slug=s, base_version=self.server[s]['version'])
+        self.assertEqual([r['slug'] for r in self.pending('default')['read']], [two], 'only the one with a file that was not published')
+        self.sync('acme')
+        self.assertEqual([a['files'] for a in self.where('acme').values()], [{'index.html': b'new'}])
+
     def test_an_edit_that_cannot_be_followed_is_read(self):
         s = self.publish('default', {'index.html': 'one'})
         self.hook('default', 'edit_version', {'slug': s, 'base_version': self.server[s]['version'], 'title': 'New name', 'edits': []}, self.live('default', s))
